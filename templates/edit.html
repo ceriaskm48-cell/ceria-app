@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Edit Data – CERIA SKM{% endblock %}
+{% block content %}
+  <h2 class="mb-4">Edit Baris #{{ row_idx-1 }}</h2>
+  <form method="post">
+    {% for i, h in enumerate(headers) %}
+    <div class="mb-3">
+      <label class="form-label">{{ h }}</label>
+      <input name="col_{{ i }}" type="text"
+             class="form-control"
+             value="{{ row[i] }}">
+    </div>
+    {% endfor %}
+    <button class="btn btn-success">Save</button>
+    <a href="{{ url_for('manage') }}" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+{% endblock %}

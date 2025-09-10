@@ -1,0 +1,4 @@
+Flask
+qrcode
+gspread
+oauth2client

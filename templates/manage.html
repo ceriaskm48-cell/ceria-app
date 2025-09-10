@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Manage Data – CERIA SKM{% endblock %}
+{% block content %}
+  <h2 class="mb-4">Kelola Data Responden</h2>
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead><tr><th>#</th>
+        {% for h in headers %}<th>{{ h }}</th>{% endfor %}
+        <th>Actions</th>
+      </tr></thead>
+      <tbody>
+        {% for row in data_rows %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          {% for cell in row %}<td>{{ cell }}</td>{% endfor %}
+          <td>
+            <a href="{{ url_for('edit', row_idx=loop.index+1) }}"
+               class="btn btn-sm btn-primary">Edit</a>
+            <a href="{{ url_for('delete', row_idx=loop.index+1) }}"
+               class="btn btn-sm btn-danger"
+               onclick="return confirm('Hapus baris #{{ loop.index }}?')">
+              Delete
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
